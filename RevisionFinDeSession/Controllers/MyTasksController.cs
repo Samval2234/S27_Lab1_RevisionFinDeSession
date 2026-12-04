@@ -23,10 +23,14 @@ namespace RevisionFinDeSession.Controllers
         }
 
         // GET: Taches/Create
+
         public IActionResult Create()
         {
+            List<Project> projects = _context.Projects.ToList();
+            ViewBag.liste = projects.Select(p => new SelectListItem { Value = p.Id.ToString(), Text = p.Name });
             return View();
         }
+
 
         // POST: Taches/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
@@ -35,12 +39,15 @@ namespace RevisionFinDeSession.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(MyTask tache)
         {
+           
             if (ModelState.IsValid)
             {
                 _context.Add(tache);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+            List<Project> projects = _context.Projects.ToList();
+            ViewBag.liste = projects.Select(p => new SelectListItem { Value = p.Id.ToString(), Text = p.Name });
             return View(tache);
         }
 
