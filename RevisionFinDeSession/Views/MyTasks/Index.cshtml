@@ -9,19 +9,46 @@
         // TODO: Mettre la couleur de fond des lignes <tr> du tableau en gris plus ou moins foncé
         // #D3D3D3 pour les lignes impaires
         // #E4E4E4 pour les lignes paires
+        function colorie(){
 
+        
+        let impair = $("tbody > tr").odd();
+        let pair = $("tbody > tr").even();
+        impair.css("background", "#D3D3D3");
+        pair.css("background", "#E4E4E4");
+       }
 
-
+       colorie();
         // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
         // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
-
+        $("button.complete").click(function(){
+            let bouton = $(this);
+            let id = bouton.attr("taskId");
+        
+        $.get("/MyTasks/Complete",{id: id},function (complete){
+            if(complete.success){
+                let dateFormatee = new Date(complete.completionDate).toLocaleDateString();
+                bouton.replaceWith( + dateFormatee );
+            }
+        });
+        });
 
 
         // TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
         // Note: Il faut également retirer le <tr> de la table
         // Note: maintenant que l'on retire un élément, il faudrait mettre à jour notre alternance de couleur pour nos lignes!
-
+        $("button.delete").click(function(){
+            let bouton = $(this);
+            let id = bouton.attr("taskId");
+            
+            $.get("/MyTasks/Delete", {id: id}, function (resultat) {
+           if(resultat.success){
+               bouton.closest("tr").remove();
+               colorie();
+           }
+            });
+        });
      
     </script>
 }
@@ -40,6 +67,10 @@
             <th>
                 @Locals["IsDone"]
             </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Name)
+                </th>
+            
             <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
             <th>Actions</th>
         </tr>
@@ -64,6 +95,7 @@
 
                 </td>
                 <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
+                <td>@item.Name</td>
                 <td>
                     <button type="button" class="btn btn-primary details" taskId="@item.Id">@Locals["Details"]</button>
                     <button type="button" class="btn btn-danger delete" taskId="@item.Id">@Locals["Delete"]</button>
