@@ -117,14 +117,23 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="CommentRangeValidation" xml:space="preserve">
+    <value>Commentaires doit contenir entre 10 et 1024 caractères</value>
+  </data>
   <data name="Comments" xml:space="preserve">
     <value>Commentaires</value>
+  </data>
+  <data name="CommentsRequired" xml:space="preserve">
+    <value>Les commentaires sont obligatoires</value>
   </data>
   <data name="CompletionDate" xml:space="preserve">
     <value>Complétée le</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>Nom</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Le nom est obligatoire</value>
   </data>
   <data name="Project" xml:space="preserve">
     <value>Projet</value>

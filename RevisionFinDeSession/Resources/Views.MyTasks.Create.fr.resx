@@ -123,6 +123,12 @@
   <data name="Create" xml:space="preserve">
     <value>Créer</value>
   </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="RangeValidation" xml:space="preserve">
+    <value>Nom doit contenir entre 4 et 64 caractères</value>
+  </data>
   <data name="Task" xml:space="preserve">
     <value>Tâche</value>
   </data>

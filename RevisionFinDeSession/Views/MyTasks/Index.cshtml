@@ -95,7 +95,9 @@
 
                 </td>
                 <!-- TODO: Ajouter une colonne pour afficher le nom du projet -->
-                <td>@item.Name</td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Project.Name)
+                </td>
                 <td>
                     <button type="button" class="btn btn-primary details" taskId="@item.Id">@Locals["Details"]</button>
                     <button type="button" class="btn btn-danger delete" taskId="@item.Id">@Locals["Delete"]</button>
